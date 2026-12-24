@@ -1,0 +1,16 @@
+{
+  "name": "putback",
+  "version": "0.1.0",
+  "description": "Checks that each Postgres down migration puts the schema back the way it was",
+  "type": "module",
+  "bin": "bin/putback.js",
+  "files": ["bin", "src"],
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test" },
+  "repository": "github:abhii04/putback",
+  "author": "abhii04",
+  "license": "MIT",
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.4"
+  }
+}
