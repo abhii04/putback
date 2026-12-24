@@ -35,8 +35,10 @@ FAIL  000007_remove_deleted_at_columns  the schema did not come back
 Needs Node 22 or newer. It is not on npm, so run it from GitHub:
 
 ```
-npx github:abhii04/putback db/migrations
+npx --allow-git=root github:abhii04/putback db/migrations
 ```
+
+npm 12 refuses to run packages from Git unless you pass `--allow-git=root`.
 
 As a check on pull requests, in GitHub Actions:
 
@@ -53,7 +55,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - run: npx --yes github:abhii04/putback db/migrations --from 0042
+      - run: npx --yes --allow-git=root github:abhii04/putback db/migrations --from 0042
 ```
 
 `--from` is for projects with a history. Earlier migrations are applied but not checked, so old
